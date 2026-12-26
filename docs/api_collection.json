@@ -1,0 +1,20 @@
+{
+ "info": {"name": "TAU Blog API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+ "variable": [{"key": "baseUrl", "value": "http://127.0.0.1:8000/api/v1"}, {"key": "token", "value": ""}, {"key": "postId", "value": "1"}, {"key": "commentId", "value": "1"}],
+ "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}"}]},
+ "item": [
+  {"name": "Register", "request": {"method": "POST", "url": "{{baseUrl}}/auth/register", "header": [{"key": "Accept", "value": "application/json"}], "body": {"mode": "urlencoded", "urlencoded": [{"key": "name", "value": "Test User"}, {"key": "email", "value": "test@example.com"}, {"key": "password", "value": "password123"}, {"key": "password_confirmation", "value": "password123"}]}}},
+  {"name": "Login", "event": [{"listen": "test", "script": {"exec": ["pm.collectionVariables.set('token', pm.response.json().access_token);"]}}], "request": {"method": "POST", "url": "{{baseUrl}}/auth/login", "header": [{"key": "Accept", "value": "application/json"}], "body": {"mode": "urlencoded", "urlencoded": [{"key": "email", "value": "demo@example.com"}, {"key": "password", "value": "password"}]}}},
+  {"name": "Me", "request": {"method": "GET", "url": "{{baseUrl}}/auth/me", "header": [{"key": "Accept", "value": "application/json"}]}},
+  {"name": "Categories", "request": {"method": "GET", "url": "{{baseUrl}}/categories", "header": [{"key": "Accept", "value": "application/json"}]}},
+  {"name": "Posts (search and filter)", "request": {"method": "GET", "url": "{{baseUrl}}/posts?category=sports&search=a", "header": [{"key": "Accept", "value": "application/json"}]}},
+  {"name": "Single post", "request": {"method": "GET", "url": "{{baseUrl}}/posts/1", "header": [{"key": "Accept", "value": "application/json"}]}},
+  {"name": "Create post", "event": [{"listen": "test", "script": {"exec": ["pm.collectionVariables.set('postId', pm.response.json().data.id);"]}}], "request": {"method": "POST", "url": "{{baseUrl}}/posts", "header": [{"key": "Accept", "value": "application/json"}], "body": {"mode": "urlencoded", "urlencoded": [{"key": "category_id", "value": "1"}, {"key": "title", "value": "API post"}, {"key": "body", "value": "Created from Postman"}, {"key": "status", "value": "published"}]}}},
+  {"name": "Update post", "request": {"method": "PATCH", "url": "{{baseUrl}}/posts/{{postId}}", "header": [{"key": "Accept", "value": "application/json"}], "body": {"mode": "urlencoded", "urlencoded": [{"key": "title", "value": "Updated title"}]}}},
+  {"name": "Add comment", "event": [{"listen": "test", "script": {"exec": ["pm.collectionVariables.set('commentId', pm.response.json().data.id);"]}}], "request": {"method": "POST", "url": "{{baseUrl}}/posts/{{postId}}/comments", "header": [{"key": "Accept", "value": "application/json"}], "body": {"mode": "urlencoded", "urlencoded": [{"key": "body", "value": "Nice post"}]}}},
+  {"name": "Delete comment", "request": {"method": "DELETE", "url": "{{baseUrl}}/comments/{{commentId}}", "header": [{"key": "Accept", "value": "application/json"}]}},
+  {"name": "Delete post", "request": {"method": "DELETE", "url": "{{baseUrl}}/posts/{{postId}}", "header": [{"key": "Accept", "value": "application/json"}]}},
+  {"name": "Refresh token", "event": [{"listen": "test", "script": {"exec": ["pm.collectionVariables.set('token', pm.response.json().access_token);"]}}], "request": {"method": "POST", "url": "{{baseUrl}}/auth/refresh", "header": [{"key": "Accept", "value": "application/json"}]}},
+  {"name": "Logout", "request": {"method": "POST", "url": "{{baseUrl}}/auth/logout", "header": [{"key": "Accept", "value": "application/json"}]}}
+ ]
+}
