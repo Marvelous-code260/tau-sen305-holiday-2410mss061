@@ -13,11 +13,13 @@ class PostRequest extends FormRequest
 
     public function rules(): array
     {
+        $required = $this->isMethod('patch') ? 'sometimes|required' : 'required';
+
         return [
-            'category_id' => 'required|exists:categories,id',
-            'title' => 'required|string|max:200',
-            'body' => 'required|string|max:10000',
-            'status' => 'required|in:draft,published',
+            'category_id' => "$required|exists:categories,id",
+            'title' => "$required|string|max:200",
+            'body' => "$required|string|max:10000",
+            'status' => "$required|in:draft,published",
         ];
     }
 }
