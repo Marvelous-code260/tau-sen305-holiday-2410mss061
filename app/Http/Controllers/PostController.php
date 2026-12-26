@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\PostRequest;
 use App\Models\Category;
 use App\Models\Post;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class PostController extends Controller
 {
@@ -42,5 +44,51 @@ class PostController extends Controller
         $post->load('user', 'category', 'comments.user');
 
         return view('posts.show', compact('post'));
+    }
+
+    public function mine(Request $request)
+    {
+        $posts = $request->user()->posts()->latest()->paginate(10);
+
+        return view('posts.mine', compact('posts'));
+    }
+
+    public function create()
+    {
+        $post = new Post;
+        $categories = Category::orderBy('name')->get();
+
+        return view('posts.form', compact('post', 'categories'));
+    }
+
+    public function store(PostRequest $request)
+    {
+        $post = $request->user()->posts()->create($request->validated());
+
+        return redirect()->route('posts.show', $post)->with('success', 'Post created.');
+    }
+
+    public function edit(Post $post)
+    {
+        Gate::authorize('update', $post);
+        $categories = Category::orderBy('name')->get();
+
+        return view('posts.form', compact('post', 'categories'));
+    }
+
+    public function update(PostRequest $request, Post $post)
+    {
+        Gate::authorize('update', $post);
+        $post->update($request->validated());
+
+        return redirect()->route('posts.show', $post)->with('success', 'Post updated.');
+    }
+
+    public function destroy(Post $post)
+    {
+        Gate::authorize('delete', $post);
+        $post->delete();
+
+        return redirect()->route('posts.mine')->with('success', 'Post deleted.');
     }
 }

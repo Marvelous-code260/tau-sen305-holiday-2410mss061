@@ -8,10 +8,12 @@
 </head>
 <body class="bg-light">
     <nav class="navbar navbar-dark bg-dark mb-4">
-        <div class="container">
+        <div class="container gap-2">
             <a class="navbar-brand" href="{{ route('home') }}">TAU Blog</a>
-            <div class="d-flex gap-2">
+            <div class="d-flex flex-wrap gap-2">
                 @auth
+                    <a class="btn btn-light btn-sm" href="{{ route('posts.create') }}">New post</a>
+                    <a class="btn btn-outline-light btn-sm" href="{{ route('posts.mine') }}">My posts</a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button class="btn btn-outline-light btn-sm">Logout</button>
