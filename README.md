@@ -23,3 +23,17 @@
 Demo login: `demo@example.com` / `password`
 
 Run tests with `php artisan test`. The API collection is in `docs/api_collection.json`.
+
+## Screenshots
+
+![Web screenshot 1](screenshots/IMG_1340.png)
+
+![Web screenshot 2](screenshots/IMG_1341.png)
+
+![Web screenshot 3](screenshots/IMG_1342.png)
+
+![Web screenshot 4](screenshots/IMG_1343.png)
+
+![Web screenshot 5](screenshots/IMG_1344.png)
+
+![Web screenshot 6](screenshots/IMG_1345.png)
