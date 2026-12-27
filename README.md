@@ -37,3 +37,16 @@ Run tests with `php artisan test`. The API collection is in `docs/api_collection
 ![Web screenshot 5](screenshots/IMG_1344.png)
 
 ![Web screenshot 6](screenshots/IMG_1345.png)
+
+## How to verify
+
+1. `git clone https://github.com/Marvelous-code260/tau-sen305-holiday-2410mss061`
+2. `cd tau-sen305-holiday-2410mss061`
+3. `composer install`
+4. `cp .env.example .env`
+5. `php artisan key:generate`
+6. `php artisan jwt:secret`
+7. `touch database/database.sqlite`
+8. `php artisan migrate --seed`
+9. `php artisan test` (all tests should pass)
+10. `php artisan serve`, then send the login request from `docs/api_collection.json` to `http://127.0.0.1:8000/api/v1/auth/login` with `demo@example.com` and `password`.
